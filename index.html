@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>3 Tháng Yêu Xa — Hà Nội ❤ Quảng Ninh</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===================== TOKEN MÀU & FONT (CSS VARIABLES) ===================== */
+  :root{
+    --bg-deep:#120A18;
+    --bg-deep-2:#1C1124;
+    --rose:#FB6F92;
+    --rose-soft:#FFB4C6;
+    --purple:#B68CFA;
+    --purple-deep:#6F4FC9;
+    --gold:#F4C77B;
+    --text-light:#FBF4F8;
+    --text-soft:#CDBBD0;
+    --glass-bg:rgba(255,255,255,0.055);
+    --glass-border:rgba(255,255,255,0.14);
+    --font-display:'Cormorant Garamond', serif;
+    --font-body:'Be Vietnam Pro', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg-deep);color:var(--text-light);font-family:var(--font-body);overflow-x:hidden;}
+  h1,h2,h3,.font-display{font-family:var(--font-display);}
+  ::selection{background:var(--rose);color:#120A18;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px;}
+
+  /* nền ánh sáng hoàng hôn lan tỏa phía sau toàn trang */
+  .ambient-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 10%, rgba(251,111,146,0.18), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 85% 85%, rgba(182,140,250,0.20), transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none;z-index:0;
+    animation:floaty 14s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0) translateX(0);}50%{transform:translateY(-26px) translateX(14px);}}
+
+  /* ===================== KÍNH MỜ (GLASSMORPHISM) ===================== */
+  .glass{
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 8px 32px rgba(0,0,0,0.35);
+  }
+  .glow-border{box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 0 40px rgba(251,111,146,0.18);}
+
+  .grad-text{
+    background:linear-gradient(95deg,var(--rose-soft),var(--purple));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .btn-grad{
+    background:linear-gradient(95deg,var(--rose),var(--purple));
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-grad:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(182,140,250,0.35);}
+  .btn-grad:active{transform:translateY(0);}
+
+  /* ===================== MÀN HÌNH ĐĂNG NHẬP ===================== */
+  #login-screen{
+    position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    padding:24px;transition:opacity .6s ease, visibility .6s ease;
+  }
+  #login-screen.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  .login-card{width:100%;max-width:420px;border-radius:28px;padding:40px 32px;text-align:center;}
+  #typewriter-sub{min-height:3.6em;}
+  .blink-cursor::after{content:'|';animation:blink 1s step-end infinite;color:var(--rose-soft);}
+  @keyframes blink{50%{opacity:0;}}
+  #pass-input{
+    background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);
+    color:var(--text-light);border-radius:14px;padding:14px 18px;width:100%;
+    letter-spacing:2px;text-align:center;font-size:1.1rem;
+  }
+  #pass-input::placeholder{color:var(--text-soft);opacity:.6;letter-spacing:0;}
+  .shake{animation:shakeAnim .45s;}
+  @keyframes shakeAnim{0%,100%{transform:translateX(0);}20%{transform:translateX(-10px);}40%{transform:translateX(10px);}60%{transform:translateX(-6px);}80%{transform:translateX(6px);}}
+
+  /* ===================== APP CHÍNH ===================== */
+  #main-app{position:relative;z-index:10;opacity:0;transition:opacity .8s ease;}
+  #main-app.show{opacity:1;}
+  .section-wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+
+  /* widget khoảng cách */
+  .distance-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .city-pill{padding:8px 18px;border-radius:999px;font-weight:600;font-size:.95rem;white-space:nowrap;}
+  .city-pill.a{background:linear-gradient(95deg,rgba(251,111,146,.25),rgba(251,111,146,.05));border:1px solid rgba(251,111,146,.35);}
+  .city-pill.b{background:linear-gradient(95deg,rgba(182,140,250,.05),rgba(182,140,250,.25));border:1px solid rgba(182,140,250,.35);}
+  .path-zone{position:relative;flex:1;height:70px;}
+  .plane{position:absolute;font-size:22px;top:0;left:0;
+    offset-path: path('M8,55 Q150,5 292,55');
+    offset-rotate:auto;
+    animation:fly 6.5s ease-in-out infinite alternate;
+    filter:drop-shadow(0 0 6px rgba(255,180,198,.6));
+  }
+  @keyframes fly{0%{offset-distance:0%;}100%{offset-distance:100%;}}
+  @supports not (offset-path: path('M0,0')){
+    .plane{left:50%;top:18px;transform:translateX(-50%);animation:none;}
+  }
+
+  /* đồng hồ tình yêu */
+  .clock-box{background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:16px;padding:14px 8px;text-align:center;}
+  .clock-num{font-family:var(--font-display);font-size:1.9rem;font-weight:600;color:var(--rose-soft);line-height:1;}
+  .clock-label{font-size:.68rem;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+
+  /* thanh tiến trình thương em */
+  .progress-track{height:16px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;position:relative;}
+  .progress-fill{height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(95deg,var(--rose),var(--purple),var(--gold));
+    background-size:200% 100%;
+    box-shadow:0 0 18px rgba(251,111,146,.55);
+    transition:width 2.6s cubic-bezier(.2,.9,.25,1);
+  }
+  .progress-fill.maxed{animation:pulseGlow 1.6s ease-in-out infinite;}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 0 14px rgba(251,111,146,.5);}50%{box-shadow:0 0 30px rgba(244,199,123,.8);}}
+
+  /* tabs */
+  .tab-btn{padding:10px 20px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--text-soft);transition:all .3s ease;border:1px solid transparent;}
+  .tab-btn.active{color:var(--bg-deep);background:linear-gradient(95deg,var(--rose-soft),var(--purple));}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;animation:fadeUp .5s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+  /* dòng thời gian */
+  .timeline-line{position:absolute;left:19px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--rose),var(--purple));opacity:.5;}
+  .timeline-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(95deg,var(--rose),var(--purple));box-shadow:0 0 12px rgba(251,111,146,.6);flex-shrink:0;margin-top:6px;}
+  .photo-frame{width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;position:relative;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);}
+  .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--text-soft);font-size:.8rem;
+    background:linear-gradient(135deg,rgba(251,111,146,.12),rgba(182,140,250,.12));}
+  .photo-placeholder span{font-size:1.6rem;}
+
+  /* bento album */
+  .bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;}
+  .bento .photo-frame:nth-child(1){grid-row:1 / 3;aspect-ratio:auto;}
+  .bento .photo-frame:nth-child(2),.bento .photo-frame:nth-child(3){aspect-ratio:auto;}
+
+  /* easter egg & thư tình */
+  .egg-btn{position:relative;}
+  .egg-btn::before{content:'';position:absolute;inset:-3px;border-radius:999px;background:linear-gradient(95deg,var(--rose),var(--purple));filter:blur(10px);opacity:.6;z-index:-1;animation:pulseGlow 2.2s ease-in-out infinite;}
+  #letter-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,5,12,.78);}
+  #letter-overlay.show{display:flex;}
+  .letter-card{max-width:560px;width:100%;max-height:82vh;overflow-y:auto;border-radius:26px;padding:36px 30px;}
+  #letter-text{white-space:pre-wrap;line-height:1.85;font-size:1.02rem;color:var(--text-soft);}
+  #heart-canvas{position:fixed;inset:0;z-index:55;pointer-events:none;display:none;}
+  #heart-canvas.show{display:block;}
+
+  /* nốt nhạc nổi nhỏ để bật âm thanh nếu bị chặn autoplay */
+  #music-hint{position:fixed;bottom:18px;right:18px;z-index:40;font-size:.8rem;padding:10px 16px;border-radius:999px;display:none;cursor:pointer;}
+  #music-hint.show{display:flex;align-items:center;gap:6px;}
+  #mute-btn{position:fixed;bottom:18px;left:18px;z-index:40;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;}
+
+  @media (prefers-reduced-motion: reduce){
+    .plane,.orb,.progress-fill.maxed,.egg-btn::before{animation:none !important;}
+  }
+  @media (max-width:640px){
+    .clock-num{font-size:1.4rem;}
+    .login-card{padding:32px 22px;}
+    .bento{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ====================================================================
+     CONFIG: KHU VỰC DUY NHẤT ANH CẦN CHỈNH SỬA THÔNG TIN CÁ NHÂN
+     - PASS: mật mã để bạn gái đăng nhập (đổi thành mật mã riêng của hai đứa)
+     - TIME_START: mốc bắt đầu yêu nhau (giữ đúng định dạng YYYY-MM-DDTHH:mm:ss)
+     - MUSIC_URL: đường dẫn tới file nhạc lofi (.mp3) đặt cùng thư mục với file này
+     - LOVE_LETTER: nội dung thư tình hiện ra ở Easter Egg, có thể sửa tự do
+==================================================================== -->
+<script>
+const CONFIG = {
+  PASS: "anhyeuemnhieulam",              // 👉 ĐỔI MẬT KHẨU TẠI ĐÂY
+  TIME_START: "2026-03-29T13:00:00",  // 👉 Mốc bắt đầu yêu nhau
+  CITY_1: "Hà Nội",
+  CITY_2: "Quảng Ninh",
+  MUSIC_URL: "https://files.catbox.moe/nmbt77.mp3",         // 👉 ĐỔI TÊN FILE NHẠC LOFI TẠI ĐÂY
+  LOVE_LETTER:
+`Gửi cô gái đặc biệt của anh,
+
+Ba tháng trước, anh chẳng thể ngờ rằng một lần làm quen đơn giản lại có thể mang đến cho anh nhiều cảm xúc đến như vậy. Từ những dòng tin nhắn đầu tiên, những câu chào còn ngượng ngùng cho đến hôm nay, chúng mình đã cùng nhau đi qua ba tháng đầy những kỷ niệm nhỏ nhưng rất đáng trân trọng.
+
+Anh vẫn nhớ khoảng thời gian đầu khi hai đứa từng vài ngày không liên lạc. Lúc đó anh cứ nghĩ có lẽ mọi chuyện sẽ dừng lại ở đó. Nhưng thật may, cả hai đã nhắn tin với nhau trở lại. Chính từ những cuộc trò chuyện giản dị ấy, anh dần muốn tìm hiểu em nhiều hơn mỗi ngày.
+
+Ba tháng qua chưa phải là một chặng đường dài, chúng mình cũng vẫn đang trên hành trình làm quen và tán tỉnh nhau. Nhưng với anh, từng tin nhắn, từng lần hỏi han, từng câu chúc ngủ ngon hay những lần cùng nhau cười vì những chuyện rất nhỏ đều là những kỷ niệm đáng để lưu giữ.
+
+Anh không biết tương lai sẽ viết tiếp câu chuyện của chúng mình như thế nào. Điều anh biết là hiện tại anh rất trân trọng cô gái đang đọc những dòng chữ này. Cảm ơn em vì đã dành thời gian trò chuyện với anh, lắng nghe anh và để anh có cơ hội bước từng chút một vào thế giới của em.
+
+Món quà nhỏ này không phải để đánh dấu ba tháng yêu nhau, mà để lưu giữ ba tháng đầu tiên chúng mình biết đến nhau. Anh hy vọng sau này, khi nhìn lại, cả hai sẽ mỉm cười vì đã từng có một khởi đầu thật đẹp. Cảm ơn em vì đã xuất hiện.
+Người luôn mong được nhắn tin với em mỗi ngày. ❤️
+Thuận`
+};
+</script>
+
+<div class="ambient-bg"></div>
+<div class="orb" style="width:180px;height:180px;background:var(--rose);top:8%;left:6%;animation-delay:0s;"></div>
+<div class="orb" style="width:220px;height:220px;background:var(--purple);bottom:10%;right:8%;animation-delay:3s;"></div>
+
+<!-- ===================== GIAI ĐOẠN 1: ĐĂNG NHẬP ===================== -->
+<div id="login-screen">
+  <div class="login-card glass glow-border">
+    <p class="text-xs tracking-widest text-[var(--text-soft)] uppercase mb-2">Hà Nội ❤ Quảng Ninh</p>
+    <h1 class="font-display text-3xl font-semibold grad-text mb-4">Cánh Cửa Yêu Xa</h1>
+    <p id="typewriter-sub" class="text-sm text-[var(--text-soft)] leading-relaxed"></p>
+    <div class="mt-5 space-y-3">
+      <input id="pass-input" type="password" placeholder="Nhập mật mã riêng của hai đứa" />
+      <button id="unlock-btn" class="btn-grad w-full py-3 rounded-2xl font-semibold text-[var(--bg-deep)]">Mở Khóa Kỷ Niệm</button>
+      <p id="error-msg" class="text-xs text-[var(--rose-soft)] h-4"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP CHÍNH ===================== -->
+<div id="main-app">
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <header class="section-wrap pt-10 pb-4 text-center">
+    <p class="text-xs tracking-widest uppercase text-[var(--text-soft)]">Kỷ niệm</p>
+    <h1 class="font-display text-4xl sm:text-5xl font-semibold grad-text mt-1">3 Tháng Bên Nhau</h1>
+    <p class="text-sm text-[var(--text-soft)] mt-2">Hà Nội xa Quảng Ninh, nhưng lòng mình chưa từng xa nhau</p>
+  </header>
+
+  <!-- ===== GIAI ĐOẠN 2: LDR DASHBOARD ===== -->
+  <section class="section-wrap mt-6 space-y-6">
+
+    <div class="glass rounded-3xl p-6">
+      <div class="distance-row">
+        <span class="city-pill a" id="city1-label"></span>
+        <div class="path-zone">
+          <svg viewBox="0 0 300 60" class="absolute inset-0 w-full h-full">
+            <path d="M8,55 Q150,5 292,55" fill="none" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 8"/>
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FB6F92"/>
+                <stop offset="100%" stop-color="#B68CFA"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="plane">✈️</span>
+        </div>
+        <span class="city-pill b" id="city2-label"></span>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-6">
+      <h3 class="text-center text-sm tracking-widest uppercase text-[var(--text-soft)] mb-4">Đồng Hồ Tình Yêu</h3>
+      <div class="grid grid-cols-4 gap-2 sm:gap-4">
+        <div class="clock-box"><div class="clock-num" id="clock-days">00</div><div class="clock-label">Ngày</div></div>
+        <div class="clock-box"><div class="clock-num" id="clock-hours">00</div><div class="clock-label">Giờ</div></div>
+        <div class="clock-box"><div class="clock-num" id="clock-mins">00</div><div class="clock-label">Phút</div></div>
+        <div class="clock-box"><div class="clock-num" id="clock-secs">00</div><div class="clock-label">Giây</div></div>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-semibold">Mức độ thương em của anh</h3>
+        <span id="progress-num" class="font-display text-lg text-[var(--gold)] font-semibold">0%</span>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    </div>
+
+  </section>
+
+  <!-- ===== GIAI ĐOẠN 3: HÀNH TRÌNH 90 NGÀY ===== -->
+  <section class="section-wrap mt-10">
+    <div class="flex justify-center gap-3 mb-6">
+      <button class="tab-btn active" data-tab="timeline">⏳ Dòng Thời Gian</button>
+      <button class="tab-btn" data-tab="album">📸 Album Kỷ Niệm</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-timeline">
+      <div class="relative pl-12 space-y-8">
+        <div class="timeline-line"></div>
+
+        <div class="flex gap-5">
+          <div class="timeline-dot" style="position:absolute;left:13px;"></div>
+          <div class="glass rounded-2xl p-5 w-full">
+            <p class="text-xs uppercase tracking-widest text-[var(--rose-soft)] mb-1">Tháng Thứ 1 · Khởi Đầu</p>
+            <h4 class="font-display text-xl font-semibold mb-2">Lần đầu biết đến nhau</h4>
+            <p class="text-sm text-[var(--text-soft)] leading-relaxed mb-3"> Tháng đầu tiên là lúc hai đứa vô tình biết đến nhau và bắt đầu làm quen. Mọi thứ còn khá ngượng ngùng, những câu chuyện vẫn còn dè dặt. Có một khoảng ba đến bốn ngày hai đứa không liên lạc với nhau, anh đã nghĩ có lẽ cuộc trò chuyện sẽ dừng lại ở đó. Nhưng rồi cả hai lại nhắn tin trở lại, tiếp tục tìm hiểu nhau nhiều hơn. Chính từ những cuộc trò chuyện giản dị ấy, một hành trình đặc biệt giữa Hà Nội và Quảng Ninh đã âm thầm bắt đầu..</p>
+            <div class="photo-frame">
+              <img class="memory-photo" src="https://files.catbox.moe/y7u0ov.jpg" alt="Ảnh kỷ niệm tháng 1" onerror="handleImgError(this)">
+              <div class="photo-placeholder" hidden><span>🖼️</span><p>Thay ảnh: anh-1.jpg</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <div class="timeline-dot" style="position:absolute;left:13px;"></div>
+          <div class="glass rounded-2xl p-5 w-full">
+            <p class="text-xs uppercase tracking-widest text-[var(--rose-soft)] mb-1">Tháng Thứ 2 · Gắn Kết</p>
+            <h4 class="font-display text-xl font-semibold mb-2">Những lời thả thính đầu tiên</h4>
+            <p class="text-sm text-[var(--text-soft)] leading-relaxed mb-3">Sau khoảng thời gian làm quen, anh bắt đầu nhắn tin nhiều hơn và lén gửi đến em những lời thả thính vụng về nhưng chân thành. Những cuộc trò chuyện kéo dài hơn mỗi ngày, từ hỏi thăm chuyện học, chuyện cuộc sống cho đến những lần chúc ngủ ngon. Dù vẫn chỉ đang tìm hiểu nhau, khoảng cách giữa hai trái tim dường như đã gần hơn một chút</p>
+            <div class="photo-frame">
+              <img class="memory-photo" src="https://files.catbox.moe/9t3n13.jpg" alt="Ảnh kỷ niệm tháng 2" onerror="handleImgError(this)">
+              <div class="photo-placeholder" hidden><span>🖼️</span><p>Thay ảnh: anh-2.jpg</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <div class="timeline-dot" style="position:absolute;left:13px;"></div>
+          <div class="glass rounded-2xl p-5 w-full">
+            <p class="text-xs uppercase tracking-widest text-[var(--rose-soft)] mb-1">Tháng Thứ 3 · Thấu Hiểu</p>
+            <h4 class="font-display text-xl font-semibold mb-2">Từng ngày hiểu nhau hơn</h4>
+            <p class="text-sm text-[var(--text-soft)] leading-relaxed mb-3">Bước sang tháng thứ ba, anh vẫn kiên trì theo đuổi và dành sự quan tâm cho em mỗi ngày. Hai đứa chia sẻ với nhau nhiều câu chuyện hơn, cùng lắng nghe, động viên và dần hiểu tính cách của đối phương. Chúng mình vẫn đang trên hành trình tìm hiểu và tán tỉnh nhau, nhưng mỗi ngày trôi qua đều trở thành một kỷ niệm đáng nhớ mà anh muốn lưu giữ.</p>
+            <div class="photo-frame">
+              <img class="memory-photo" src="https://files.catbox.moe/s34box.jpg" alt="Ảnh kỷ niệm tháng 3" onerror="handleImgError(this)">
+              <div class="photo-placeholder" hidden><span>🖼️</span><p>Thay ảnh: anh-3.jpg</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-album">
+      <div class="bento">
+        <div class="photo-frame">
+          <img class="memory-photo" src="https://files.catbox.moe/fcmc13.jpg" alt="Ảnh album 1" onerror="handleImgError(this)">
+          <div class="photo-placeholder" hidden><span>🖼️</span><p>Thay ảnh: anh-4.jpg</p></div>
+        </div>
+        <div class="photo-frame">
+          <img class="memory-photo" src="https://files.catbox.moe/fex1mp.jpg" alt="Ảnh album 2" onerror="handleImgError(this)">
+          <div class="photo-placeholder" hidden><span>🖼️</span><p>Thay ảnh: anh-5.jpg</p></div>
+        </div>
+        <div class="photo-frame">
+          <img class="memory-photo" src="https://files.catbox.moe/3c8wep.jpg" alt="Ảnh album 3" onerror="handleImgError(this)">
+          <div class="photo-placeholder" hidden><span>🖼️</span><p>Thay ảnh: anh-6.jpg</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GIAI ĐOẠN 4: EASTER EGG - THƯ TÌNH ===== -->
+  <section class="section-wrap mt-12 mb-16 text-center">
+    <button id="egg-btn" class="egg-btn btn-grad px-8 py-4 rounded-full font-semibold text-[var(--bg-deep)]">
+      💌 Bấm để nhận cái ôm từ xa của anh
+    </button>
+  </section>
+</div>
+
+<canvas id="heart-canvas"></canvas>
+
+<div id="letter-overlay">
+  <div class="letter-card glass glow-border">
+    <p class="text-center text-xs tracking-widest uppercase text-[var(--rose-soft)] mb-3">Thư Tay Từ Hà Nội</p>
+    <div id="letter-text"></div>
+    <button id="close-letter" class="btn-grad mt-6 px-6 py-2.5 rounded-2xl text-sm font-semibold text-[var(--bg-deep)] block mx-auto">Đóng lại, cất vào ngăn nhớ</button>
+  </div>
+</div>
+
+<div id="mute-btn" class="glass" title="Bật / tắt nhạc">🔊</div>
+<div id="music-hint" class="glass">🎵 Chạm để nghe nhạc nền</div>
+
+<script>
+/* ===================== TIỆN ÍCH CHUNG ===================== */
+function pad(n){ return n.toString().padStart(2,'0'); }
+
+function typewriter(el, text, speed, onDone){
+  el.textContent = '';
+  el.classList.add('blink-cursor');
+  let i = 0;
+  const tick = setInterval(()=>{
+    el.textContent += text[i];
+    i++;
+    if(i >= text.length){
+      clearInterval(tick);
+      el.classList.remove('blink-cursor');
+      if(onDone) onDone();
+    }
+  }, speed);
+}
+
+function handleImgError(img){
+  img.style.display = 'none';
+  const ph = img.nextElementSibling;
+  if(ph) ph.hidden = false;
+}
+
+/* ===================== GIAI ĐOẠN 1: ĐĂNG NHẬP ===================== */
+const loginScreen = document.getElementById('login-screen');
+const mainApp = document.getElementById('main-app');
+const passInput = document.getElementById('pass-input');
+const unlockBtn = document.getElementById('unlock-btn');
+const errorMsg = document.getElementById('error-msg');
+
+document.getElementById('city1-label').textContent = CONFIG.CITY_1;
+document.getElementById('city2-label').textContent = CONFIG.CITY_2;
+
+typewriter(
+  document.getElementById('typewriter-sub'),
+  'Hành trình 3 tháng ngọt ngào vượt không gian của hai đứa mình. Nhập mật mã riêng để mở khóa...',
+  35
+);
+
+function tryUnlock(){
+  if(passInput.value.trim() === CONFIG.PASS){
+    localStorage.setItem('ldr_logged_in', 'true');
+    enterApp(true);
+  }else{
+    errorMsg.textContent = 'Sai mật mã rồi, thử lại lần nữa xem nào 🥺';
+    const card = document.querySelector('.login-card');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+}
+unlockBtn.addEventListener('click', tryUnlock);
+passInput.addEventListener('keydown', e => { if(e.key === 'Enter') tryUnlock(); });
+
+/* ===================== VÀO APP CHÍNH ===================== */
+function enterApp(fromUserGesture){
+  loginScreen.classList.add('hide');
+  mainApp.classList.add('show');
+  startMusic(fromUserGesture);
+  startLoveClock();
+  animateProgress();
+}
+
+function startMusic(fromUserGesture){
+  const audio = document.getElementById('bg-music');
+  audio.src = CONFIG.MUSIC_URL;
+  const playPromise = audio.play();
+  if(playPromise && playPromise.catch){
+    playPromise.catch(()=>{
+      if(!fromUserGesture){
+        document.getElementById('music-hint').classList.add('show');
+      }
+    });
+  }
+}
+document.getElementById('music-hint').addEventListener('click', ()=>{
+  document.getElementById('bg-music').play();
+  document.getElementById('music-hint').classList.remove('show');
+});
+document.getElementById('mute-btn').addEventListener('click', function(){
+  const audio = document.getElementById('bg-music');
+  audio.muted = !audio.muted;
+  this.textContent = audio.muted ? '🔇' : '🔊';
+});
+
+/* nếu đã đăng nhập trước đó (F5 không hỏi lại) */
+if(localStorage.getItem('ldr_logged_in') === 'true'){
+  enterApp(false);
+}
+
+/* ===================== ĐỒNG HỒ TÌNH YÊU (COUNT-UP) ===================== */
+function startLoveClock(){
+  const start = new Date(CONFIG.TIME_START).getTime();
+  function tick(){
+    const diff = Math.max(0, Date.now() - start);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    document.getElementById('clock-days').textContent = pad(days);
+    document.getElementById('clock-hours').textContent = pad(hours);
+    document.getElementById('clock-mins').textContent = pad(mins);
+    document.getElementById('clock-secs').textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* ===================== THANH TIẾN TRÌNH "MỨC ĐỘ THƯƠNG EM" ===================== */
+function animateProgress(){
+  const fill = document.getElementById('progress-fill');
+  const num = document.getElementById('progress-num');
+  requestAnimationFrame(()=>{ fill.style.width = '100%'; });
+  const duration = 2600;
+  const target = 1000;
+  const startTime = performance.now();
+  function step(now){
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    num.textContent = Math.round(eased * target) + '%';
+    if(t < 1){
+      requestAnimationFrame(step);
+    }else{
+      fill.classList.add('maxed');
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+/* ===================== CHUYỂN TAB ===================== */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ===================== EASTER EGG: MƯA TRÁI TIM + THƯ TÌNH ===================== */
+const canvas = document.getElementById('heart-canvas');
+const ctx = canvas.getContext('2d');
+let hearts = [];
+let heartAnimId = null;
+
+function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function drawHeart(x, y, size, alpha, color){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+  ctx.scale(size/20, size/20);
+  ctx.beginPath();
+  ctx.moveTo(0, 6);
+  ctx.bezierCurveTo(0, 0, -10, 0, -10, -6);
+  ctx.bezierCurveTo(-10, -12, 0, -12, 0, -4);
+  ctx.bezierCurveTo(0, -12, 10, -12, 10, -6);
+  ctx.bezierCurveTo(10, 0, 0, 0, 0, 6);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+function spawnHearts(){
+  const colors = ['#FB6F92', '#B68CFA', '#FFB4C6', '#F4C77B'];
+  for(let i=0;i<2;i++){
+    hearts.push({
+      x: Math.random() * canvas.width,
+      y: canvas.height + 20,
+      size: 14 + Math.random()*18,
+      speed: 1.2 + Math.random()*1.8,
+      drift: (Math.random()-0.5) * 1.2,
+      life: 1,
+      color: colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+}
+
+function runHeartRain(){
+  canvas.classList.add('show');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  let frame = 0;
+  const totalFrames = 420; // ~7 giây ở 60fps
+  let spawnTimer = null;
+  spawnTimer = setInterval(spawnHearts, 90);
+
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hearts.forEach(h=>{
+      h.y -= h.speed;
+      h.x += h.drift;
+      if(h.y < canvas.height*0.15) h.life -= 0.02;
+      drawHeart(h.x, h.y, h.size, Math.max(h.life,0), h.color);
+    });
+    hearts = hearts.filter(h => h.y > -40 && h.life > 0);
+    frame++;
+    if(frame < totalFrames){
+      heartAnimId = requestAnimationFrame(loop);
+    }else{
+      clearInterval(spawnTimer);
+      const fadeOut = setInterval(()=>{
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        hearts.forEach(h=>{
+          h.y -= h.speed; h.life -= 0.04;
+          drawHeart(h.x, h.y, h.size, Math.max(h.life,0), h.color);
+        });
+        hearts = hearts.filter(h=>h.life>0);
+        if(hearts.length === 0){
+          clearInterval(fadeOut);
+          canvas.classList.remove('show');
+        }
+      }, 1000/60);
+    }
+  }
+  loop();
+}
+
+const letterOverlay = document.getElementById('letter-overlay');
+document.getElementById('egg-btn').addEventListener('click', ()=>{
+  runHeartRain();
+  letterOverlay.classList.add('show');
+  typewriter(document.getElementById('letter-text'), CONFIG.LOVE_LETTER, 16);
+});
+document.getElementById('close-letter').addEventListener('click', ()=>{
+  letterOverlay.classList.remove('show');
+});
+</script>
+</body>
+</html>
